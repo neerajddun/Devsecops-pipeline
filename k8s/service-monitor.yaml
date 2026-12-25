@@ -5,12 +5,12 @@ metadata:
   namespace: myapp
   labels:
     release: monitoring
-    app: hotstar
+    app: sentinals
 spec:
   jobLabel: job
   selector:
     matchLabels:
-      app: hotstar # must match your Service's labels
+      app: sentinals # must match your Service's labels
   namespaceSelector:
     matchNames:
       - myapp

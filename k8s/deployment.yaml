@@ -1,13 +1,13 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: hotstar
+  name: sentinals
   namespace: myapp
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: hotstar
+      app: sentinals
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -16,10 +16,10 @@ spec:
   template:
     metadata:
       labels:
-        app: hotstar
+        app: sentinals
     spec:
       containers:
-        - name: hotstar
+        - name: sentinals
           image: 092004973630.dkr.ecr.ap-southeast-1.amazonaws.com/my-repo:latest
           ports:
             - containerPort: 80

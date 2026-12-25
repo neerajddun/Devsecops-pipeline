@@ -5,7 +5,7 @@ metadata:
   namespace: myapp
   labels:
     release: monitoring
-    app: hotstar
+    app: sentinals
 spec:
   groups:
     - name: app-dep.rules
@@ -22,7 +22,7 @@ spec:
         - alert: MyAppPodRestartingFrequently
           expr: |
             sum by (pod, namespace) (
-              increase(kube_pod_container_status_restarts_total{namespace="myapp", pod=~"hotstar-.*"}[15m])
+              increase(kube_pod_container_status_restarts_total{namespace="myapp", pod=~"sentinals-.*"}[15m])
             ) > 3
           for: 5m
           labels:
@@ -33,10 +33,10 @@ spec:
 
         - alert: MyAppReplicasMismatch
           expr: |
-            kube_deployment_status_replicas_available{deployment="hotstar", namespace="myapp"}
+            kube_deployment_status_replicas_available{deployment="sentinals", namespace="myapp"}
               <
               on(deployment, namespace)
-              kube_deployment_spec_replicas{deployment="hotstar", namespace="myapp"}
+              kube_deployment_spec_replicas{deployment="sentinals", namespace="myapp"}
           for: 5m
           labels:
             severity: warning
