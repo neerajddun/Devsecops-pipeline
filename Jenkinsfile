@@ -19,7 +19,19 @@ pipeline {
     stages {
 
         stage('Install Dependencies') {
-            steps { sh 'npm ci' }
+          steps {
+                retry(3) {
+                sh '''
+                    npm ci \
+                    --no-audit \
+                    --no-fund \
+                    --fetch-retries=5 \
+                    --fetch-retry-mintimeout=20000 \
+                    --fetch-retry-maxtimeout=120000 \
+                    --maxsockets=5
+                '''
+                }
+            }
         }
 
         stage('Unit Test') {
