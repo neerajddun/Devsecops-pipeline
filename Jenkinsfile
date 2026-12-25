@@ -12,7 +12,7 @@ pipeline {
 
         EKS_CLUSTER = "test-cluster" 
         ECR_REGISTRY = "092004973630.dkr.ecr.ap-southeast-1.amazonaws.com"
-        APP_NAME = "hotstar-repo"
+        APP_NAME = "my-repo"
         IMAGE_TAG = "v1.${BUILD_NUMBER}"
     }
 
@@ -147,11 +147,11 @@ pipeline {
                    sh '''
                      git config user.name "jenkins-ci"
                      git config user.email "jenkins@ci.local"
-                     git pull  https://$GIT_USER:$GIT_TOKEN@github.com/neerajddun/hotstar-pipeline-deployment.git master
+                     git pull  https://$GIT_USER:$GIT_TOKEN@github.com/neerajddun/Devsecops-pipeline.git master
                      sed -i "s|image: .*|image: $ECR_REGISTRY/$APP_NAME:$IMAGE_TAG|" k8s/deployment.yaml
                      git add k8s/deployment.yaml
                      git commit -m "Update image to $IMAGE_TAG [skip ci]"
-                     git push https://$GIT_USER:$GIT_TOKEN@github.com/neerajddun/hotstar-pipeline-deployment.git HEAD:master
+                     git push https://$GIT_USER:$GIT_TOKEN@github.com/neerajddun/Devsecops-pipeline.git HEAD:master
                    '''
                 }
             }
