@@ -45,5 +45,8 @@
     "@fortawesome/fontawesome-svg-core@6.2.1": true,
     "@fortawesome/free-regular-svg-icons@6.2.1": true,
     "@fortawesome/free-solid-svg-icons@6.2.1": true
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }
