@@ -4,7 +4,7 @@ pipeline {
 
     tools {
         
-         nodejs 'node-20'
+         nodejs 'node-22'
          
           }
 
