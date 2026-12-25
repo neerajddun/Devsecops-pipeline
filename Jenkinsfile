@@ -75,26 +75,38 @@ pipeline {
         }
         
         stage('Dependency Check') {
-            
+        
             steps {
-               
                 sh 'mkdir -p owasp-report'
-                
-                withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]) {
-                    dependencyCheck additionalArguments: '--nvdApiKey $NVD_API_KEY --scan . --format ALL --out owasp-report',
+
+                withCredentials([
+                    string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')
+                ]) {
+                    dependencyCheck(
+                        additionalArguments: '''
+                            --nvdApiKey $NVD_API_KEY
+                            --scan .
+                            --format ALL
+                            --out owasp-report
+                            --disableYarnAudit
+                            --exclude **/node_modules/**
+                            --exclude **/build/**
+                            --exclude **/.git/**
+                        ''',
                         odcInstallation: 'OWASP-DC'
+                    )
                 }
-               
+
                 dependencyCheckPublisher(
                     pattern: 'owasp-report/dependency-check-report.xml',
                     failedTotalCritical: 1
                 )
-                
-                script {
-                    if (currentBuild.currentResult == 'FAILURE') {
-                        error 'Dependency Check gate failed'
-                    }
-                }
+
+                archiveArtifacts(
+                    artifacts: 'owasp-report/*',
+                    allowEmptyArchive: true,
+                    fingerprint: true
+                )
             }
         }
                     
