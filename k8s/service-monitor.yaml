@@ -1,0 +1,20 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: app-dep-monitor
+  namespace: myapp
+  labels:
+    release: monitoring
+    app: hotstar
+spec:
+  jobLabel: job
+  selector:
+    matchLabels:
+      app: hotstar # must match your Service's labels
+  namespaceSelector:
+    matchNames:
+      - myapp
+  endpoints:
+    - port: web # must match the named port in your Service
+      path: /actuator/prometheus
+      interval: 30s

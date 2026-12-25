@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hotstar
+  namespace: myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hotstar
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app: hotstar
+    spec:
+      containers:
+        - name: hotstar
+          image: 092004973630.dkr.ecr.ap-southeast-1.amazonaws.com/my-repo:latest
+          ports:
+            - containerPort: 80
