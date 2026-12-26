@@ -174,10 +174,19 @@ pipeline {
     } 
 
     post {
-       
        always {
-
-        cleanWs()
+            catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                sh '''
+                    rc=0
+                    curl -sS --fail-with-body --max-time 90 -X POST \
+                    http://127.0.0.1:8000/api/builds/$BUILD_NUMBER/analyze \
+                    -o ai-analysis.json || rc=$?
+                    cat ai-analysis.json || true
+                    exit $rc
+                '''
+            }
+            archiveArtifacts artifacts: 'ai-analysis.json', allowEmptyArchive: true
+            cleanWs()
         }
     }
 
