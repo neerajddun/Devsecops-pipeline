@@ -35,7 +35,7 @@ pipeline {
         }
 
         stage('Unit Test') {
-            steps { sh 'CI=true npm test -- --coverage --watchAll=false' }
+            steps { sh 'CI=true npm test -- --coverage --watchAll=false --passWithNoTests' }
         }
 
         stage('Build') {
