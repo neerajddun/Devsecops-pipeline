@@ -20,11 +20,11 @@ RUN npm run build
 # Stage 2: Nginx production server
 FROM nginx:alpine
 
+# Patch BusyBox CVEs still present in the base image
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
+
 # Copy React production build
 COPY --from=build /app/build /usr/share/nginx/html
-
-# Expose application port
-EXPOSE 80
 
 # Start Nginx
 CMD ["nginx", "-g", "daemon off;"]
