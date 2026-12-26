@@ -83,7 +83,7 @@ pipeline {
                         odcInstallation: 'OWASP-DC',
                         additionalArguments: '''
                             --scan .
-                            --out owasp-report
+                            --out .
                             --format ALL
                             --exclude "**/node_modules/**"
                             --nodeAuditSkipDevDependencies
@@ -94,7 +94,7 @@ pipeline {
                 }
 
                 dependencyCheckPublisher(
-                    pattern: 'owasp-report/dependency-check-report.xml',
+                    pattern: 'dependency-check-report.xml',
                     failedTotalCritical: 1,
                     unstableTotalHigh: 1
                 )
