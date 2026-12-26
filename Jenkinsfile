@@ -75,9 +75,7 @@ pipeline {
         }
         
         stage('OWASP Dependency Check') {
-          
             steps {
-              
                 withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_KEY')]) {
                     dependencyCheck(
                         odcInstallation: 'OWASP-DC',
@@ -98,6 +96,8 @@ pipeline {
                     failedTotalCritical: 1,
                     unstableTotalHigh: 1
                 )
+
+                archiveArtifacts artifacts: 'dependency-check-*', allowEmptyArchive: true
             }
         }
                             
