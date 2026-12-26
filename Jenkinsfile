@@ -80,7 +80,7 @@ pipeline {
               
                 withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_KEY')]) {
                     dependencyCheck(
-                        odcInstallation: '<your-tool-name>',
+                        odcInstallation: 'OWASP-DC',
                         additionalArguments: '''
                             --scan .
                             --out owasp-report
