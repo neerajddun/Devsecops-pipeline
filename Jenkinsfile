@@ -159,7 +159,7 @@ pipeline {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'github-creds', passwordVariable: 'GIT_TOKEN', usernameVariable: 'GIT_USER')]) {
                   
-                   sh '''
+                sh '''
                      git config user.name "jenkins-ci"
                      git config user.email "jenkins@ci.local"
                      git pull  https://$GIT_USER:$GIT_TOKEN@github.com/neerajddun/Devsecops-pipeline.git master
@@ -167,7 +167,7 @@ pipeline {
                      git add k8s/deployment.yaml
                      git commit -m "Update image to $IMAGE_TAG [skip ci]"
                      git push https://$GIT_USER:$GIT_TOKEN@github.com/neerajddun/Devsecops-pipeline.git HEAD:master
-                   '''
+                  '''
                 }
             }
         } 
