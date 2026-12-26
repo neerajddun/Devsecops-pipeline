@@ -74,42 +74,33 @@ pipeline {
 
         }
         
-        stage('Dependency Check') {
-        
+        stage('OWASP Dependency Check') {
+          
             steps {
-                sh 'mkdir -p owasp-report'
-
-                withCredentials([
-                    string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')
-                ]) {
+              
+                withCredentials([string(credentialsId: '<your-nvd-credential-id>', variable: 'NVD_KEY')]) {
                     dependencyCheck(
+                        odcInstallation: '<your-tool-name>',
                         additionalArguments: '''
-                            --nvdApiKey $NVD_API_KEY
                             --scan .
-                            --format ALL
                             --out owasp-report
-                            --disableYarnAudit
-                            --exclude **/node_modules/**
-                            --exclude **/build/**
-                            --exclude **/.git/**
-                        ''',
-                        odcInstallation: 'OWASP-DC'
+                            --format ALL
+                            --exclude "**/node_modules/**"
+                            --nodeAuditSkipDevDependencies
+                            --nodePackageSkipDevDependencies
+                            --nvdApiKey $NVD_KEY
+                        '''
                     )
                 }
-
+                
                 dependencyCheckPublisher(
                     pattern: 'owasp-report/dependency-check-report.xml',
-                    unstableTotalCritical: '0'
-                )
-
-                archiveArtifacts(
-                    artifacts: 'owasp-report/*',
-                    allowEmptyArchive: true,
-                    fingerprint: true
+                    failedTotalCritical: 1,
+                    unstableTotalHigh: 1
                 )
             }
         }
-                    
+                            
          stage('Trivy Image Scan') {
         
             steps {
