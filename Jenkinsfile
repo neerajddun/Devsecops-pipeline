@@ -35,7 +35,7 @@ pipeline {
         }
 
         stage('Unit Test') {
-            steps { sh 'CI=true npm test -- --passWithNoTests' }
+            steps { sh 'CI=true npm test -- --coverage --watchAll=false' }
         }
 
         stage('Build') {
@@ -99,7 +99,7 @@ pipeline {
 
                 dependencyCheckPublisher(
                     pattern: 'owasp-report/dependency-check-report.xml',
-                    unstableTotalCritical: 1
+                    unstableTotalCritical: '0'
                 )
 
                 archiveArtifacts(

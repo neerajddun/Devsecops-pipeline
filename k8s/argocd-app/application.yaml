@@ -7,7 +7,7 @@ spec:
   project: default
 
   source:
-    repoURL: https://github.com/neerajddun/Devsecops-pipeline-deployment.git
+    repoURL: https://github.com/neerajddun/Devsecops-pipeline.git
     targetRevision: master
     path: k8s
 
