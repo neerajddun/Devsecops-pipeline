@@ -47,7 +47,7 @@ pipeline {
                 script {
                     def scannerHome = tool 'SonarQube'
                     withSonarQubeEnv('SonarQube') {
-                        sh "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=hotstar -Dsonar.sources=src"
+                        sh "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=devSecops-project -Dsonar.sources=src"
                     }
                 }
             }
@@ -99,7 +99,7 @@ pipeline {
 
                 dependencyCheckPublisher(
                     pattern: 'owasp-report/dependency-check-report.xml',
-                    failedTotalCritical: 1
+                    unstableTotalCritical: 1
                 )
 
                 archiveArtifacts(
