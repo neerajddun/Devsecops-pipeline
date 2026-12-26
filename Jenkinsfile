@@ -78,7 +78,7 @@ pipeline {
           
             steps {
               
-                withCredentials([string(credentialsId: '<your-nvd-credential-id>', variable: 'NVD_KEY')]) {
+                withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_KEY')]) {
                     dependencyCheck(
                         odcInstallation: '<your-tool-name>',
                         additionalArguments: '''
@@ -92,7 +92,7 @@ pipeline {
                         '''
                     )
                 }
-                
+
                 dependencyCheckPublisher(
                     pattern: 'owasp-report/dependency-check-report.xml',
                     failedTotalCritical: 1,
