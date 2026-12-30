@@ -154,6 +154,32 @@ pipeline {
                 }
             }  
         }
+        
+        stage('Cosign Sign') {
+            
+            steps {
+                withCredentials([
+                    aws(credentialsId: 'aws-creds', accessKeyVariable: 'AWS_ACCESS_KEY_ID', secretKeyVariable: 'AWS_SECRET_ACCESS_KEY'),
+                    file(credentialsId: 'cosign-key', variable: 'COSIGN_KEY'),
+                    string(credentialsId: 'cosign-password', variable: 'COSIGN_PASSWORD')
+                ]) {
+             
+                    sh '''
+                        aws ecr get-login-password --region ap-southeast-1 |
+                            docker login --username AWS --password-stdin "$ECR_REGISTRY"
+
+                        DIGEST=$(aws ecr describe-images --region ap-southeast-1 \
+                            --repository-name "$APP_NAME" --image-ids imageTag="$IMAGE_TAG" \
+                            --query 'imageDetails[0].imageDigest' --output text)
+                        IMAGE="$ECR_REGISTRY/$APP_NAME@$DIGEST"
+
+                        cosign sign --yes --key "$COSIGN_KEY" "$IMAGE"
+                        cosign verify --key cosign.pub "$IMAGE"
+                    '''
+                }
+            }
+        }
+
 
         stage('Update GitOps manifest') {
             steps {
